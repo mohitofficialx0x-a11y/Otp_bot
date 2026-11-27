@@ -25,7 +25,7 @@ logging.basicConfig(
 logger = logging.getLogger("MohitBot")
 
 # ================= CONFIG =================
-BOT_TOKEN = os.environ.get("BOT_TOKEN", "9079313944:AAFXcg-quWi7ABouEQX8724Hiscr_wHLR9U")
+BOT_TOKEN = os.environ.get("BOT_TOKEN", "9108762644:AAHuef8uOZ0dBG0iU4cmDaU0BAlpO-gydDc")
 
 FORCE_CHANNELS = [
     {"id": -1004383355739, "name": "📢 JOIN CHANNEL 1", "url": "https://t.me/+ILptMG11g3c0ZDg1"},
@@ -391,10 +391,22 @@ async def error_handler(update: object, ctx: ContextTypes.DEFAULT_TYPE):
     logger.error("Error: %s", ctx.error)
 
 
+# ================= MENU COMMANDS =================
+async def post_init(application: Application):
+    await application.bot.set_my_commands(
+        [
+            ("start", "🚀 Start the Bot"),
+            ("help", "💬 Help & Support"),
+            ("cancel", "↩️ Cancel & Go Back"),
+            ("broadcast", "📣 Broadcast (Owner Only ⚡🖥️)"),
+        ]
+    )
+
+
 # ================= MAIN =================
 def main():
     init_db()
-    app = Application.builder().token(BOT_TOKEN).build()
+    app = Application.builder().token(BOT_TOKEN).post_init(post_init).build()
     app.add_handler(CommandHandler("start", start_cmd))
     app.add_handler(CommandHandler("claim", claim_cmd))
     app.add_handler(CommandHandler("contact", contact_cmd))
@@ -412,4 +424,4 @@ def main():
 
 if __name__ == "__main__":
     main()
-    
+        
